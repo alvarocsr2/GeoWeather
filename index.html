@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoWeather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="wrapper">
+
+  <header>
+    <div class="logo">GeoWeather</div>
+    <div class="tagline">Previsão do tempo em tempo real</div>
+  </header>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input id="city-input" type="text" placeholder="Ex: São Paulo, Tokyo, London…" autocomplete="off" />
+      <button id="search-btn">Buscar</button>
+    </div>
+    <div id="error-msg"></div>
+  </div>
+
+  <div id="loader">
+    <div class="spinner"></div>
+    <span>Buscando dados…</span>
+  </div>
+
+  <div id="result">
+    <div class="card">
+
+      <div class="city-row">
+        <div>
+          <div class="city-name" id="r-city">—</div>
+          <span class="country-badge" id="r-country"></span>
+        </div>
+        <div class="local-time">
+          <div class="time-value" id="r-time">—</div>
+          <div class="date-value" id="r-date">—</div>
+        </div>
+      </div>
+
+      <div class="temp-row">
+        <div class="weather-icon" id="r-icon">🌤</div>
+        <div>
+          <div class="temp-main" id="r-temp">—</div>
+          <div class="temp-desc" id="r-desc">—</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-icon">💨</div>
+          <div>
+            <div class="stat-label">Vento</div>
+            <div class="stat-value" id="r-wind">—</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🧭</div>
+          <div>
+            <div class="stat-label">Direção</div>
+            <div class="stat-value" id="r-wdir">—</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">💧</div>
+          <div>
+            <div class="stat-label">Umidade</div>
+            <div class="stat-value" id="r-hum">—</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🌡</div>
+          <div>
+            <div class="stat-label">Sensação</div>
+            <div class="stat-value" id="r-feels">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="coords" id="r-coords"></div>
+
+    </div>
+  </div>
+
+  <footer>Dados fornecidos por Open-Meteo &amp; Open-Meteo Geocoding API Criado por Álvaro César</footer>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
